@@ -2222,14 +2222,14 @@ def Change_Attribute_Values_For_Catchments_Need_To_Be_Merged_By_Increase_DA(
 
             # if do not meet the drainage area thresthold
             if iorder <= len(i_seg_info) - 2:
-                if i_seg_info["BasArea"].values[iorder + 1] < 10 * 1000 * 1000:
+                if i_seg_info["BasArea"].values[iorder + 1] < 1 * 1000 * 1000:
                     con_area = True
                 else:
                     con_area = sum_area < Area_Min * 1000 * 1000
             else:
                 con_area = sum_area < Area_Min * 1000 * 1000
 
-            con_area_lake = sum_area < 10 * 1000 * 1000
+            con_area_lake = sum_area < 1 * 1000 * 1000
             # conditions check if subbasin is between two lakes
             if iorder >= 1 and iorder <= len(i_seg_info) - 2:
                 # if not havve the same attribute with upstream lake
